@@ -1,15 +1,8 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 
-<!-- Ubicación: src/main/resources/templates/fragments/menu.html
-     Tiene 3 fragmentos que se incluyen en las demás páginas:
-       <div th:replace="~{fragments/menu :: navbar}"></div>        -> menú superior
-       <div th:replace="~{fragments/menu :: alertas}"></div>       -> avisos verde/rojo
-       <div th:replace="~{fragments/menu :: modalEliminar}"></div> -> modal de confirmar borrado -->
-
 <body>
 
-    <!-- ============ MENÚ SUPERIOR ============ -->
     <nav th:fragment="navbar" class="navbar navbar-expand-lg navbar-dark bg-dark">
         <div class="container">
             <a class="navbar-brand" th:href="@{/agrupacion}">🎭 Gadex - Todo Carnaval</a>
@@ -28,7 +21,6 @@
         </div>
     </nav>
 
-    <!-- ============ AVISOS ============ -->
     <div th:fragment="alertas">
         <div th:if="${success}" class="alert alert-success alert-dismissible fade show" role="alert">
             <span th:text="${success}"></span>
@@ -40,8 +32,7 @@
         </div>
     </div>
 
-    <!-- ============ MODAL DE CONFIRMACIÓN DE BORRADO ============
-         Cada botón "Eliminar" le pasa data-url (a dónde ir) y data-nombre (qué se borra) -->
+    <!-- Confirmación de borrado -->
     <div th:fragment="modalEliminar">
         <div class="modal fade" id="modalEliminar" tabindex="-1">
             <div class="modal-dialog">

@@ -12,23 +12,24 @@ import com.proyecto.model.Autor;
 
 public interface AutorRepository extends JpaRepository<Autor, Long> {
 
-    // Borra todos los autores de una localidad
+    // Borrar autores por localidad
     @Transactional
     void deleteByLocalidad(String localidad);
 
-    // Borra los autores nacidos antes de una fecha
+    // Borrar autores nacidos antes de una fecha
     @Transactional
     void deleteByFechaNacimientoBefore(LocalDate fecha);
 
-    // Nombre que contenga un texto y apellidos que contengan otro
-    List<Autor> findByNombreContainingIgnoreCaseAndApellidosContainingIgnoreCase(String nombre,String apellidos);
+    // Buscar por nombre y apellidos
+    List<Autor> findByNombreContainingIgnoreCaseAndApellidosContainingIgnoreCase(String nombre, String apellidos);
 
-    // Autores que pertenecen a una agrupación
+    // Buscar autores asociados a una agrupación
     @Query("SELECT a FROM Autor a JOIN a.agrupaciones g WHERE g.id = :agrupacionId")
     List<Autor> findByAgrupacionId(@Param("agrupacionId") Long agrupacionId);
 
-    // Autores que no pertenecen todavía a esa agrupación
+    // Buscar autores no asociados a una agrupación
     @Query("SELECT a FROM Autor a WHERE a.id NOT IN "
-            + "(SELECT a2.id FROM Autor a2 JOIN a2.agrupaciones g WHERE g.id = :agrupacionId)")
+         + "(SELECT a2.id FROM Autor a2 JOIN a2.agrupaciones g WHERE g.id = :agrupacionId)")
     List<Autor> findNoAsociadosA(@Param("agrupacionId") Long agrupacionId);
+
 }

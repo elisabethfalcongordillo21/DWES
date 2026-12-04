@@ -30,13 +30,6 @@
                             <dt class="col-sm-3">Año de fundación</dt>
                             <dd class="col-sm-9" th:text="${agrupacion.anioFundacion} ?: '-'"></dd>
 
-                            <dt class="col-sm-3">Web</dt>
-                            <dd class="col-sm-9">
-                                <a th:if="${agrupacion.web != null and !agrupacion.web.isEmpty()}"
-                                    th:href="${agrupacion.web}" th:text="${agrupacion.web}" target="_blank"></a>
-                                <span th:unless="${agrupacion.web != null and !agrupacion.web.isEmpty()}">-</span>
-                            </dd>
-
                             <dt class="col-sm-3">Descripción</dt>
                             <dd class="col-sm-9" th:text="${agrupacion.descripcion} ?: '-'"></dd>
                         </dl>

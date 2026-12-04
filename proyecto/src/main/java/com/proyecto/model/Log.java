@@ -2,7 +2,12 @@ package com.proyecto.model;
 
 import java.time.LocalDateTime;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -16,8 +21,8 @@ public class Log {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String accion; // CREAR, MODIFICAR, ELIMINAR, ASOCIAR, DESASOCIAR
-    private String entidad; // Agrupacion, Autor...
+    private String accion;
+    private String entidad;
 
     @Column(length = 500)
     private String descripcion;

@@ -8,6 +8,7 @@ import com.proyecto.model.Log;
 
 public interface LogRepository extends JpaRepository<Log, Long> {
 
-    // Los logs más recientes primero paginados
+    // Ordenar los logs del más reciente al más antiguo
     Page<Log> findAllByOrderByFechaDesc(Pageable pageable);
+
 }
