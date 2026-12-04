@@ -28,8 +28,7 @@ public interface AutorRepository extends JpaRepository<Autor, Long> {
     List<Autor> findByAgrupacionId(@Param("agrupacionId") Long agrupacionId);
 
     // Buscar autores no asociados a una agrupación
-    @Query("SELECT a FROM Autor a WHERE a.id NOT IN "
-         + "(SELECT a2.id FROM Autor a2 JOIN a2.agrupaciones g WHERE g.id = :agrupacionId)")
+    @Query("SELECT a FROM Autor a WHERE a.id NOT IN " + "(SELECT a2.id FROM Autor a2 JOIN a2.agrupaciones g WHERE g.id = :agrupacionId)")
     List<Autor> findNoAsociadosA(@Param("agrupacionId") Long agrupacionId);
 
 }

@@ -26,8 +26,7 @@ public interface AgrupacionRepository extends JpaRepository<Agrupacion, Long> {
     List<Agrupacion> findTop5ByOrderByAnioFundacionAsc();
 
     // Buscar por nombre o descripción
-    @Query("SELECT a FROM Agrupacion a WHERE LOWER(a.nombre) LIKE LOWER(CONCAT('%', :texto, '%')) "
-         + "OR LOWER(a.descripcion) LIKE LOWER(CONCAT('%', :texto, '%'))")
+    @Query("SELECT a FROM Agrupacion a WHERE LOWER(a.nombre) LIKE LOWER(CONCAT('%', :texto, '%')) "+ "OR LOWER(a.descripcion) LIKE LOWER(CONCAT('%', :texto, '%'))")
     List<Agrupacion> buscarPorTexto(@Param("texto") String texto);
 
 }
