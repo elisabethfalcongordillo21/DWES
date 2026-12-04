@@ -20,7 +20,9 @@ La aplicación permite:
 
 ## 2. Diagrama entidad-relación
 
-El diagrama ER se encuentra en el archivo carnaval-er.drawio.png incluido en el proyecto.
+## Diagrama entidad-relación
+
+![Diagrama entidad-relación](carnaval-er.drawio.png)
 
 ## 3. Instalación y ejecución
 
