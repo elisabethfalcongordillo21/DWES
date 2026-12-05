@@ -20,8 +20,6 @@ La aplicación permite:
 
 ## 2. Diagrama entidad-relación
 
-## Diagrama entidad-relación
-
 ![Diagrama entidad-relación](carnaval-er.drawio.png)
 
 ## 3. Instalación y ejecución
